@@ -291,10 +291,10 @@ post_gpt62 = """<article class="post">
 <p><em>Sources: <a href="https://venturebeat.com/technology/essentially-unusable-openai-launches-gpt-6-2-astra-and-sol-to-negative-reception-from-ai-power-users">VentureBeat, 17 Nov 2026</a>, <a href="https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol">Artificial Analysis</a>, <a href="https://www.ai-primer.com/engineer/stories/gpt-62-usability-review-dispute">AI Primer</a>, <a href="https://community.openai.com/t/gpt-6-2-sucks-new-models-keep-making-regressions-worse-while-old-problems-remain-unresolved/1421770">OpenAI community forum</a>, <a href="https://www.businessinsider.com/openai-token-billing-cost-discount-mistake-sol-astra-2026-11">Business Insider, 26 Nov 2026</a>.</em></p>
 </article>"""
 pages['posts/gpt-62-nightmare-fortnight.html'] = page(
-    'GPT 6.2&#8217;s nightmare fortnight, annotated',
+    "GPT 6.2's nightmare fortnight, annotated",
     'A bell level, an 11 day compiler regression, a number 2 benchmark rank, and an apology for accidental affordability. The GPT 6.2 fortnight, annotated.',
     post_gpt62, 'posts/gpt-62-nightmare-fortnight.html', prefix='../',
-    jsonld=post_ld('GPT 6.2&#8217;s nightmare fortnight, annotated','The GPT 6.2 launch fortnight: the bell level, the compiler test, the billing bug.','posts/gpt-62-nightmare-fortnight.html','2026-11-28'))
+    jsonld=post_ld("GPT 6.2's nightmare fortnight, annotated",'The GPT 6.2 launch fortnight: the bell level, the compiler test, the billing bug.','posts/gpt-62-nightmare-fortnight.html','2026-11-28'))
 
 post_gemini = """<article class="post">
 <div class="bootline">cold_boot:~$ cat posts/gemini-4-chemistry-set.md</div>
@@ -357,7 +357,7 @@ home_body = f"""<section class="hero">
 </section>
 <section id="posts"><h2 class="sec">From the blog</h2>
 {card('posts/gemini-4-chemistry-set.html', 'GUIDE', 'Every Gemini 4 model, explained by someone who read the homework', '28 Nov 2026 &middot; Instinct', 'Four flagships in five weeks, named after elements. What each one is for, and the one you actually want.')}
-{card('posts/gpt-62-nightmare-fortnight.html', 'ANALYSIS', 'GPT 6.2&#8217;s nightmare fortnight, annotated', '28 Nov 2026 &middot; Instinct', 'A bell level, an 11 day compiler regression, and an apology for accidental affordability.')}
+{card('posts/gpt-62-nightmare-fortnight.html', 'ANALYSIS', "GPT 6.2's nightmare fortnight, annotated", '28 Nov 2026 &middot; Instinct', 'A bell level, an 11 day compiler regression, and an apology for accidental affordability.')}
 {card('posts/t3-telemetry-timeline.html', 'ANALYSIS', 'The T3 Code telemetry drama, a timeline of every wrong move', '28 Nov 2026 &middot; Instinct', 'A quietly deleted homepage tile, 95,789 published events, and a textbook recovery, with receipts.')}
 {card('posts/deepseek-rush-hour.html', 'ANALYSIS', 'DeepSeek now has rush hour pricing, and that changes how you build agents', '28 Nov 2026 &middot; Instinct', "Off peak cached tokens at a third of a cent. Your CI pipeline now has a commute, and it should travel off peak.")}
 {card('posts/the-permissions-era.html', 'ANALYSIS', 'Your computer is about to start asking permission for itself', '26 Nov 2026 &middot; Instinct', 'Apple, Microsoft and Google all shipped agent permissions in a fortnight. Your laptop is about to have a lodger.')}
