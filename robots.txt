@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://coldbootpod.github.io/sitemap.xml

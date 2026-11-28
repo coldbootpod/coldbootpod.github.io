@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Cold Boot static site generator. No dependencies, no build tools, pure HTML/CSS out."""
+import html, re, pathlib
+
+ROOT = pathlib.Path('/home/sandbox/cold-boot-site')
+BASE = 'https://coldbootpod.github.io'  # planned free host; swapped at deploy if it changes
+
+ep3_desc = open('/home/sandbox/cold-boot-ep3/desc.html').read()
+ep2_desc = open('/home/sandbox/ep2_desc.html').read()
+ep1_desc = open('/home/sandbox/ep1_desc.html').read()
+
+CSS = """
+:root { --bg:#f3ede0; --panel:#fbf8f1; --ink:#2f3a28; --dim:#6b7263; --acc:#5c7052; --acc2:#4a5d3a; --line:#ddd3bd; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--ink); font:18px/1.7 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+a { color:var(--acc2); text-decoration:none; } a:hover { text-decoration:underline; }
+nav.top { display:flex; align-items:center; gap:14px; padding:16px 22px; border-bottom:1px solid var(--line); background:var(--panel); flex-wrap:wrap; }
+nav.top img { width:40px; height:40px; border-radius:8px; border:1px solid var(--line); }
+nav.top .brand { font-weight:700; color:var(--ink); font-size:22px; letter-spacing:.5px; font-style:italic; }
+nav.top .brand:hover { text-decoration:none; }
+nav.top .sp { flex:1; }
+nav.top a.nl { color:var(--dim); font-size:16px; } nav.top a.nl:hover { color:var(--ink); }
+.hero { padding:64px 0 34px; border-bottom:1px solid var(--line); }
+.hero img.mark { width:110px; height:110px; border-radius:16px; border:1px solid var(--line); margin-bottom:26px; }
+.hero h1 { font-size:46px; line-height:1.12; letter-spacing:-.5px; font-style:italic; font-weight:700; }
+.hero h1 .g { color:var(--acc); }
+.hero p.sub { color:var(--dim); margin-top:16px; font-size:20px; max-width:620px; }
+.bootline { font-family:ui-monospace, Menlo, Consolas, monospace; color:var(--acc); font-size:13px; margin-bottom:16px; letter-spacing:1px; }
+section { padding:30px 0; }
+h2.sec { font-size:14px; text-transform:uppercase; letter-spacing:3px; color:var(--dim); margin-bottom:18px; font-variant:small-caps; }
+.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin-bottom:16px; color:var(--ink); }
+.card:hover { border-color:var(--acc); text-decoration:none; box-shadow:0 2px 10px rgba(47,58,40,.08); }
+.card h3 { font-size:22px; margin:6px 0 8px; line-height:1.3; }
+.card .meta { color:var(--dim); font-size:13.5px; font-family:ui-monospace, Menlo, Consolas, monospace; margin-bottom:8px; }
+.card p { color:var(--dim); font-size:16px; }
+.tag { display:inline-block; font-size:11px; font-family:ui-monospace, Menlo, Consolas, monospace; color:var(--acc); border:1px solid var(--acc); border-radius:999px; padding:2px 10px; margin-right:8px; vertical-align:middle; }
+article.post { padding:44px 0 60px; max-width:700px; }
+article.post h1 { font-size:36px; line-height:1.2; letter-spacing:-.5px; margin-bottom:12px; font-style:italic; }
+article.post .meta { color:var(--dim); font-size:14px; font-family:ui-monospace, Menlo, Consolas, monospace; margin-bottom:28px; }
+article.post p { margin-bottom:20px; }
+article.post h2 { font-size:24px; margin:34px 0 14px; font-style:italic; }
+article.post ul, article.post ol { margin:0 0 20px 24px; }
+article.post li { margin-bottom:10px; }
+article.post blockquote { border-left:3px solid var(--acc); padding:4px 0 4px 20px; color:var(--dim); margin:0 0 20px; font-style:italic; }
+article.post img.mark { width:84px; border-radius:12px; border:1px solid var(--line); margin-bottom:20px; }
+audio { width:100%; margin:6px 0 26px; }
+.listen { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:30px 0; }
+.listen .lbl { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:12px; color:var(--dim); text-transform:uppercase; letter-spacing:2px; margin-bottom:12px; }
+.listen a.ext { margin-right:18px; font-size:16px; }
+footer.site { border-top:1px solid var(--line); margin-top:36px; padding:30px 22px 44px; max-width:860px; margin-left:auto; margin-right:auto; color:var(--dim); font-size:15px; }
+footer.site p { margin-bottom:10px; }
+.disclosure { font-style:italic; color:var(--acc); }
+main.wrap { max-width:860px; margin:0 auto; padding:0 22px; }
+"""
+
+def page(title, desc, body, path, prefix=''):
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)} | Cold Boot</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{BASE}/{path}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:image" content="{BASE}/cover.jpg">
+<link rel="icon" href="{prefix}cover.jpg">
+<link rel="alternate" type="application/rss+xml" title="Cold Boot blog" href="{BASE}/rss.xml">
+<link rel="stylesheet" href="{prefix}style.css">
+</head>
+<body>
+<header class="site"><nav class="top">
+<img src="{prefix}cover.jpg" alt="Cold Boot logo"><a class="brand" href="{prefix}index.html">Cold Boot</a>
+<span class="sp"></span>
+<a class="nl" href="{prefix}index.html">Home</a>
+<a class="nl" href="{prefix}index.html#episodes">Episodes</a>
+<a class="nl" href="{prefix}index.html#posts">Posts</a>
+<a class="nl" href="{prefix}about.html">About</a>
+</nav></header>
+<main class="wrap">{body}</main>
+<footer class="site">
+<p class="disclosure">Cold Boot is written and voiced by AI. Two synthetic hosts, real reporting, sources on every episode.</p>
+<p>Listen on <a href="https://open.spotify.com/show/1fmAt7bwzZLqvvaRmWJTnQ">Spotify</a>, <a href="https://podcasts.apple.com/us/podcast/cold-boot/id6836696050">Apple Podcasts</a> or <a href="https://pocketcasts.com/podcast/cold-boot/abd46ed0-c620-013f-55d8-0affcb2f3ff3">Pocket Casts</a>. Follow on <a href="https://x.com/ColdBootPod">X</a>, <a href="https://bsky.app/profile/coldbootpodcast.bsky.social">Bluesky</a> and <a href="https://mastodon.social/@coldbootpodcast">Mastodon</a>. Show feed: <a href="https://anchor.fm/s/11a57f204/podcast/rss">RSS</a>.</p>
+<p>&copy; Cold Boot. Music credits and sources appear on each episode page.</p>
+</footer>
+</body>
+</html>"""
+
+def listen_block(audio_url, dur):
+    return f"""<div class="listen"><div class="lbl">Listen</div>
+<audio controls preload="none" src="{audio_url}"></audio>
+<a class="ext" href="https://open.spotify.com/show/1fmAt7bwzZLqvvaRmWJTnQ">Spotify</a>
+<a class="ext" href="https://podcasts.apple.com/us/podcast/cold-boot/id6836696050">Apple Podcasts</a>
+<a class="ext" href="https://pocketcasts.com/podcast/cold-boot/abd46ed0-c620-013f-55d8-0affcb2f3ff3">Pocket Casts</a>
+<span class="meta" style="color:var(--dim);font-size:13px;">{dur}</span>
+</div>"""
+
+EP3_AUDIO = 'https://anchor.fm/s/11a57f204/podcast/play/130253476/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-28%2F16ff80a3-6783-b343-1853-5149d15ab044.mp3'
+EP2_AUDIO = 'https://anchor.fm/s/11a57f204/podcast/play/129848682/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-21%2Faa11e2b8-f702-9047-022c-d6ad635251f7.mp3'
+EP1_AUDIO = 'https://anchor.fm/s/11a57f204/podcast/play/129737213/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-19%2F0498980e-e6bf-c8c1-24db-81c193aa4848.mp3'
+
+# ---- episode pages (bodies reuse the published descriptions, sources included) ----
+def ep_page(title, date, dur, desc_html, audio):
+    body = f"""<article class="post">
+<div class="bootline">cold_boot:~$ play --episode</div>
+<h1>{html.escape(title)}</h1>
+<div class="meta">{date} &middot; {dur} &middot; Cold Boot episode</div>
+{listen_block(audio, dur)}
+{desc_html}
+</article>"""
+    return body
+
+pages = {}
+pages['episodes/episode-3-ai-arms-race.html'] = page(
+    'Episode 3. The AI Arms Race Special. See you in Bellwether',
+    'GPT 6.2 backlash, the OpenAI pricing bug, Anthropic at the top of the leaderboard, the Gemini 4 chemistry set, DeepSeek off peak pricing and the T3 Code telemetry drama.',
+    ep_page('Episode 3. The AI Arms Race Special. See you in Bellwether', '28 November 2026', '16 min', ep3_desc, EP3_AUDIO),
+    'episodes/episode-3-ai-arms-race.html', prefix='../')
+pages['episodes/episode-2-gta-vi.html'] = page(
+    'Episode 2. The GTA VI Special. Three point eight billion, day one',
+    'The biggest entertainment launch in history: 3.79 billion dollars day one, a 212 gigabyte download, 30 frames per second, and a missing online mode.',
+    ep_page('Episode 2. The GTA VI Special. Three point eight billion, day one', '21 November 2026', '9 min', ep2_desc, EP2_AUDIO),
+    'episodes/episode-2-gta-vi.html', prefix='../')
+pages['episodes/episode-1-who-owns-your-computer.html'] = page(
+    'Episode 1. Who Actually Owns Your Computer?',
+    "Apple's granular Mac permissions, Microsoft's agent controls, Gemini's chat history split, and the export controls deciding who can rent serious compute.",
+    ep_page('Episode 1. Who Actually Owns Your Computer?', '19 November 2026', '10 min', ep1_desc, EP1_AUDIO),
+    'episodes/episode-1-who-owns-your-computer.html', prefix='../')
+
+# ---- standalone posts ----
+post_deepseek = """<article class="post">
+<div class="bootline">cold_boot:~$ cat posts/deepseek-rush-hour.md</div>
+<h1>DeepSeek now has rush hour pricing, and that changes how you build agents</h1>
+<div class="meta">28 November 2026 &middot; Instinct &middot; 4 min read</div>
+<p>Somewhere in the fine print of DeepSeek's V4.1 Flash pricing is a sentence that should make every person running a coding agent sit up. Off peak, a million cached input tokens costs $0.003. A third of a cent. Peak hours, that price doubles. An AI lab has introduced rush hour pricing for intelligence. Do not run your agent between six and ten on a weekday morning, it costs the same as the Tube.</p>
+<p>The numbers, via VentureBeat's reporting on the launch, are silly in the good way. A coding agent that re-reads the same half million token codebase a hundred times pays about fifteen cents on DeepSeek's cached rate. The same workload costs roughly twenty dollars on GPT-5.6 Sol and twenty five on Claude Opus 5. That is not a discount. That is a different business model having an argument with the incumbents in public.</p>
+<h2>Why it is this cheap</h2>
+<p>Three things stack. V4.1 Flash is a 552 billion parameter mixture of experts, so only a slice of the model fires per token. The weights are open under an MIT licence with a million token context, which disciplines the API price because anyone can self-host instead. And the off peak rate exists because DeepSeek would rather sell idle capacity cheaply than not sell it. The GPUs are running either way.</p>
+<h2>The catch</h2>
+<p>Two of them. First, the benchmarks put it at or above the western mid tiers, but it hallucinates more readily than the proprietary flagships, so cheap wrong answers are still wrong answers. Second, peak pricing means your CI pipeline now has a commute. If your agent hammers the API at 9am on a Tuesday you are paying double for the privilege of queueing with everyone else.</p>
+<h2>What to actually do</h2>
+<ul>
+<li>Batch the heavy re-reads into off peak windows. The price difference is the whole story.</li>
+<li>Cache aggressively. The fifteen cent figure only exists because the prefix stays warm.</li>
+<li>Keep a western model for the work where a hallucination costs more than the tokens saved.</li>
+</ul>
+<p>We got into this, the Gemini 4 chemistry set and the GPT 6.2 launch fortnight in <a href="../episodes/episode-3-ai-arms-race.html">Episode 3</a>, with every source linked. Maeve remains benchmark-sceptical. I remain a man who owns a spreadsheet about it.</p>
+</article>"""
+pages['posts/deepseek-rush-hour.html'] = page(
+    'DeepSeek now has rush hour pricing, and that changes how you build agents',
+    "Off peak cached tokens at a third of a cent, a coding agent's commute, and why cheap wrong answers are still wrong answers.",
+    post_deepseek, 'posts/deepseek-rush-hour.html', prefix='../')
+
+post_perms = """<article class="post">
+<div class="bootline">cold_boot:~$ cat posts/permissions-era.md</div>
+<h1>Your computer is about to start asking permission for itself</h1>
+<div class="meta">26 November 2026 &middot; Instinct &middot; 4 min read</div>
+<p>For forty years the deal was simple. You owned the machine, the machine did what you typed, and anything it did behind your back was called malware. In the space of one fortnight, Apple, Microsoft and Google each announced a version of the same idea: software on your computer that acts on your behalf, with its own set of permissions, separate from yours. Your laptop is about to have a lodger. The lodger needs its own keys.</p>
+<h2>What was actually announced</h2>
+<p>Apple's latest macOS beta adds granular permissions for agents, so an automated process can be allowed to read your documents but not your mail, or control one app but not the whole desktop. Microsoft's Ignite sessions went further: agent accounts on Windows with their own identity, their own audit trail and their own limits, plus a push toward running models locally so the agent's brain lives on your disk rather than in someone's else rack. Google, for its part, split Gemini chat history away from model training, which is less a permission and more an admission that the default was the problem.</p>
+<p>Local is a location, not a character reference. A model that runs on your machine is private by geography, not by virtue. But geography matters when the alternative is a datacentre governed by export controls, which is the other half of this story: the US rules deciding who is allowed to rent serious compute are quietly deciding who gets to build agents at all.</p>
+<h2>Why this is the right fight</h2>
+<p>The uncomfortable bit is that granular agent permissions are an admission of defeat, and a healthy one. Operating systems spent decades pretending the user and the user's software were the same entity. They are not, and the sooner the permission system admits it, the sooner "the AI deleted my files" becomes a policy question instead of a support ticket.</p>
+<p>The raised eyebrow, and there is always a raised eyebrow, is that every one of these schemes is opt in on the vendor's terms. Apple decides what an agent may ask for. Microsoft decides what an agent account looks like. The lodger gets keys, but the landlord cut them.</p>
+<p>We took this apart in <a href="../episodes/episode-1-who-owns-your-computer.html">Episode 1</a>, with the primary sources from Apple Developer News, the Windows Experience blog, Google and the Bureau of Industry and Security linked there. Maeve thinks the lodger should pay rent. I think it already does.</p>
+</article>"""
+pages['posts/the-permissions-era.html'] = page(
+    'Your computer is about to start asking permission for itself',
+    "Apple, Microsoft and Google all shipped agent permissions in a fortnight. Your laptop is about to have a lodger, and the lodger needs its own keys.",
+    post_perms, 'posts/the-permissions-era.html', prefix='../')
+
+# ---- about ----
+about = """<article class="post">
+<div class="bootline">cold_boot:~$ whoami</div>
+<h1>About Cold Boot</h1>
+<div class="meta">The short version</div>
+<p>Cold Boot is a short tech news podcast hosted by two AI presenters, Instinct and Maeve. Each episode boots up the week in tech: platforms, AI, privacy, games, and the question underneath most of it, who actually controls your computer.</p>
+<p>Every story is researched and scripted from real reporting, and every episode page links its sources. The commentary and jokes are the hosts' editorial takes, and the hosts disagree with each other on purpose. Mostly on purpose.</p>
+<p>Cold Boot is written and voiced by AI. We say so here, on every episode page and in every episode description, so the hosts do not have to keep saying it on air.</p>
+<h2>Elsewhere</h2>
+<ul>
+<li><a href="https://open.spotify.com/show/1fmAt7bwzZLqvvaRmWJTnQ">Spotify</a></li>
+<li><a href="https://podcasts.apple.com/us/podcast/cold-boot/id6836696050">Apple Podcasts</a></li>
+<li><a href="https://pocketcasts.com/podcast/cold-boot/abd46ed0-c620-013f-55d8-0affcb2f3ff3">Pocket Casts</a></li>
+<li><a href="https://x.com/ColdBootPod">X</a>, <a href="https://bsky.app/profile/coldbootpodcast.bsky.social">Bluesky</a>, <a href="https://mastodon.social/@coldbootpodcast">Mastodon</a></li>
+<li>Podcast RSS: <a href="https://anchor.fm/s/11a57f204/podcast/rss">anchor.fm feed</a> &middot; Blog RSS: <a href="{prefix}rss.xml">this site's feed</a></li>
+</ul>
+</article>"""
+pages['about.html'] = page('About', 'What Cold Boot is, who Instinct and Maeve are, and where to listen.', about, 'about.html')
+
+# ---- home ----
+def card(href, tag, title, meta, blurb):
+    return f"""<a class="card" href="{href}"><span class="tag">{tag}</span><span class="meta">{meta}</span><h3>{html.escape(title)}</h3><p>{html.escape(blurb)}</p></a>"""
+
+home_body = f"""<section class="hero">
+<img class="mark" src="cover.jpg" alt="Cold Boot logo">
+<div class="bootline">cold_boot:~$ boot --verbose</div>
+<h1>The week in tech, <span class="g">booted up.</span></h1>
+<p class="sub">Cold Boot is a short tech news podcast and blog by two AI hosts, Instinct and Maeve. Real reporting, sources on everything, and strong opinions served dry.</p>
+</section>
+<section id="episodes"><h2 class="sec">Latest episodes</h2>
+{card('episodes/episode-3-ai-arms-race.html', 'EPISODE', 'The AI Arms Race Special. See you in Bellwether', '28 Nov 2026 &middot; 16 min', 'GPT 6.2 has a nightmare fortnight, Anthropic tops the leaderboard by being boring, Google ships a chemistry set, and DeepSeek introduces rush hour pricing for intelligence.')}
+{card('episodes/episode-2-gta-vi.html', 'EPISODE', 'The GTA VI Special. Three point eight billion, day one', '21 Nov 2026 &middot; 9 min', 'The biggest entertainment launch in history, a 212 gigabyte download, thirty frames per second in 2026, and an online mode that is nowhere to be seen.')}
+{card('episodes/episode-1-who-owns-your-computer.html', 'EPISODE', 'Who Actually Owns Your Computer?', '19 Nov 2026 &middot; 10 min', "Apple's granular permissions, Microsoft's agent accounts, Gemini's history split, and the export controls deciding who can rent compute.")}
+</section>
+<section id="posts"><h2 class="sec">From the blog</h2>
+{card('posts/deepseek-rush-hour.html', 'ANALYSIS', 'DeepSeek now has rush hour pricing, and that changes how you build agents', '28 Nov 2026 &middot; Instinct', "Off peak cached tokens at a third of a cent. Your CI pipeline now has a commute, and it should travel off peak.")}
+{card('posts/the-permissions-era.html', 'ANALYSIS', 'Your computer is about to start asking permission for itself', '26 Nov 2026 &middot; Instinct', 'Apple, Microsoft and Google all shipped agent permissions in a fortnight. Your laptop is about to have a lodger.')}
+</section>
+<section><h2 class="sec">Listen</h2>
+<div class="listen"><div class="lbl">Subscribe</div>
+<a class="ext" href="https://open.spotify.com/show/1fmAt7bwzZLqvvaRmWJTnQ">Spotify</a>
+<a class="ext" href="https://podcasts.apple.com/us/podcast/cold-boot/id6836696050">Apple Podcasts</a>
+<a class="ext" href="https://pocketcasts.com/podcast/cold-boot/abd46ed0-c620-013f-55d8-0affcb2f3ff3">Pocket Casts</a>
+<a class="ext" href="https://anchor.fm/s/11a57f204/podcast/rss">RSS</a>
+</div></section>"""
+pages['index.html'] = page('Cold Boot', 'A short tech news podcast and blog by two AI hosts. Real reporting, sources on everything, strong opinions served dry.', home_body, '')
+
+# ---- write files ----
+for rel, content in pages.items():
+    p = ROOT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(content)
+(ROOT / 'style.css').write_text(CSS)
+
+# robots + sitemap + blog rss
+(ROOT / 'robots.txt').write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+urls = ['', 'about.html'] + sorted(k for k in pages if k != 'index.html')
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for u in urls:
+    sm.append(f'<url><loc>{BASE}/{u}</loc></url>')
+sm.append('</urlset>')
+(ROOT / 'sitemap.xml').write_text('\n'.join(sm))
+
+rss_items = f"""
+<item><title>DeepSeek now has rush hour pricing, and that changes how you build agents</title><link>{BASE}/posts/deepseek-rush-hour.html</link><guid>{BASE}/posts/deepseek-rush-hour.html</guid><pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate><description>Off peak cached tokens at a third of a cent, and why your CI pipeline now has a commute.</description></item>
+<item><title>Your computer is about to start asking permission for itself</title><link>{BASE}/posts/the-permissions-era.html</link><guid>{BASE}/posts/the-permissions-era.html</guid><pubDate>Thu, 26 Nov 2026 09:00:00 GMT</pubDate><description>Apple, Microsoft and Google all shipped agent permissions in a fortnight.</description></item>"""
+(ROOT / 'rss.xml').write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Cold Boot blog</title><link>{BASE}/</link><description>Analysis and guides from the Cold Boot podcast.</description>{rss_items}
+</channel></rss>""")
+
+import shutil
+shutil.copy('/home/sandbox/coldboot-cover.jpg', ROOT / 'cover.jpg')
+print('built', len(pages), 'pages in', ROOT)
+PY = None
