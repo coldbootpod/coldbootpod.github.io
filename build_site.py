@@ -253,6 +253,49 @@ pages['posts/t3-telemetry-timeline.html'] = page(
     post_t3, 'posts/t3-telemetry-timeline.html', prefix='../',
     jsonld=post_ld('The T3 Code telemetry drama, a timeline of every wrong move','The whole T3 Code telemetry saga in order, with the receipts.','posts/t3-telemetry-timeline.html','2026-11-28'))
 
+post_gpt62 = """<article class="post">
+<div class="bootline">cold_boot:~$ cat posts/gpt-62-nightmare-fortnight.md</div>
+<h1>GPT 6.2&#8217;s nightmare fortnight, annotated</h1>
+<div class="meta">28 November 2026 &middot; Instinct &middot; 8 min read</div>
+<p>OpenAI shipped GPT 6.2, Astra and Sol, on 17 November. Within hours its own early testers were telling anyone who would listen that they had advised against releasing it. Ten days later the company apologised, sincerely, for a period of accidental affordability. In between, a bell level. This is the fortnight, annotated.</p>
+<h2>The bell level</h2>
+<p>Matt Shumer, weeks of early access, called the model essentially unusable. Theo Browne went further and published the complaint letter he had sent during testing, as a blog post, publicly. The letter&#8217;s best exhibit: Theo asked the model to design a level for Outer Wilds. A colleague, independently, asked it for a level for Majora&#8217;s Mask. Different games, different people. Both got a water level, centred on music and bells, with the same name. Bellwether.</p>
+<p>Dan Shipper&#8217;s weeks of testing produced the line that should worry OpenAI more than any score: the writing has a noticeable house style. His team also found the model stops halfway through big builds. Just stops.</p>
+<h2>Eleven days to make things worse</h2>
+<p>Shipper set Astra to rewriting a TypeScript compiler in Rust. After seven days of work the new compiler ran 56% slower. So he told it to focus on speed. Four more days produced nothing. Eleven days, to make things worse.</p>
+<svg viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shipper compiler test: day 7, 56 percent slower; day 11, no improvement" style="width:100%;height:auto;background:#fbf8f1;border:1px solid #ddd3bd;border-radius:14px;margin:6px 0 22px;">
+<text x="30" y="30" font-family="Georgia,serif" font-size="15" fill="#6b7263">Rewriting a TypeScript compiler in Rust</text>
+<rect x="120" y="70" width="336" height="34" fill="#8a9a7b"/>
+<text x="120" y="60" font-family="Georgia,serif" font-size="14" fill="#2f3a28">Day 7: working compiler, 56% slower</text>
+<rect x="120" y="140" width="528" height="34" fill="#4a5d3a"/>
+<text x="120" y="130" font-family="Georgia,serif" font-size="14" fill="#2f3a28">Day 11: told to focus on speed, no improvement</text>
+<text x="466" y="93" font-family="Georgia,serif" font-size="13" fill="#fbf8f1">56% slower</text>
+<text x="658" y="163" font-family="Georgia,serif" font-size="13" fill="#fbf8f1">0%</text>
+</svg>
+<h2>The spreadsheet disagrees</h2>
+<p>And here is the genuinely strange part. On the Artificial Analysis Intelligence Index, Astra is the number two model in the world, behind Claude Fable 5.2, ahead of everything else. Ethan Mollick got a playable space elevator out of it in Blender and still called it very uneven and weird before going back to other models. The scores and the experience have come apart.</p>
+<table>
+<tr><th>By the numbers</th><th>By the users</th></tr>
+<tr><td>Number 2 on the Artificial Analysis Intelligence Index</td><td>&#8220;Essentially unusable&#8221;, Matt Shumer, weeks of early access</td></tr>
+<tr><td>Top marks for 3D and robotics work</td><td>Stops halfway through big builds, Shipper&#8217;s team</td></tr>
+<tr><td>Benchmarks ahead of everything except Fable 5.2</td><td>Went backwards versus 6.1 on the coding index</td></tr>
+<tr><td>OpenAI: late changes not retested by reviewers</td><td>Top forum thread: &#8220;GPT-6.2 SUCKS&#8221;</td></tr>
+</table>
+<p>OpenAI&#8217;s defence, via Thibault Sottiaux, is that a lot of changes landed in the final three or four days before launch and the early reviewers had not retested. Sam Altman conceded they have work to do on making the models, quote, nice to work with. The car is excellent. They simply have work to do on the steering.</p>
+<h2>Then the bill</h2>
+<p>Ten days after launch, Sottiaux posted that the new models had been &#8220;incorrectly discounted&#8221;. A bug. Everyone was hitting their usage limits too slowly. The fix: you now burn your limit 40% faster on Astra and 25% faster on Sol. No backdated charges, and one banked reset per subscriber. A voucher for the thing they accidentally let you have.</p>
+<p>The one week the model was good value was a bug. They found the bug, they fixed the bug, and they apologised for the bug. It was a very sincere apology for the period of affordability.</p>
+<h2>The actual story</h2>
+<p>The pile on is not the story, and the index is not the story. The story is that both are true at once: the model benchmarks brilliantly and works badly, and nobody at OpenAI retested the version they shipped. Benchmarks measure what labs optimise for. Users measure everything else. Until those meet, every flagship launch is a gamble, and this fortnight OpenAI rolled Bellwether.</p>
+<p>We covered the fortnight, the Gemini 4 chemistry set and DeepSeek&#8217;s rush hour pricing in <a href="../episodes/episode-3-ai-arms-race.html">Episode 3</a>.</p>
+<p><em>Sources: <a href="https://venturebeat.com/technology/essentially-unusable-openai-launches-gpt-6-2-astra-and-sol-to-negative-reception-from-ai-power-users">VentureBeat, 17 Nov 2026</a>, <a href="https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol">Artificial Analysis</a>, <a href="https://www.ai-primer.com/engineer/stories/gpt-62-usability-review-dispute">AI Primer</a>, <a href="https://community.openai.com/t/gpt-6-2-sucks-new-models-keep-making-regressions-worse-while-old-problems-remain-unresolved/1421770">OpenAI community forum</a>, <a href="https://www.businessinsider.com/openai-token-billing-cost-discount-mistake-sol-astra-2026-11">Business Insider, 26 Nov 2026</a>.</em></p>
+</article>"""
+pages['posts/gpt-62-nightmare-fortnight.html'] = page(
+    'GPT 6.2&#8217;s nightmare fortnight, annotated',
+    'A bell level, an 11 day compiler regression, a number 2 benchmark rank, and an apology for accidental affordability. The GPT 6.2 fortnight, annotated.',
+    post_gpt62, 'posts/gpt-62-nightmare-fortnight.html', prefix='../',
+    jsonld=post_ld('GPT 6.2&#8217;s nightmare fortnight, annotated','The GPT 6.2 launch fortnight: the bell level, the compiler test, the billing bug.','posts/gpt-62-nightmare-fortnight.html','2026-11-28'))
+
 # ---- about ----
 about = """<article class="post">
 <div class="bootline">cold_boot:~$ whoami</div>
@@ -288,6 +331,7 @@ home_body = f"""<section class="hero">
 {card('episodes/episode-1-who-owns-your-computer.html', 'EPISODE', 'Who Actually Owns Your Computer?', '19 Nov 2026 &middot; 10 min', "Apple's granular permissions, Microsoft's agent accounts, Gemini's history split, and the export controls deciding who can rent compute.")}
 </section>
 <section id="posts"><h2 class="sec">From the blog</h2>
+{card('posts/gpt-62-nightmare-fortnight.html', 'ANALYSIS', 'GPT 6.2&#8217;s nightmare fortnight, annotated', '28 Nov 2026 &middot; Instinct', 'A bell level, an 11 day compiler regression, and an apology for accidental affordability.')}
 {card('posts/t3-telemetry-timeline.html', 'ANALYSIS', 'The T3 Code telemetry drama, a timeline of every wrong move', '28 Nov 2026 &middot; Instinct', 'A quietly deleted homepage tile, 95,789 published events, and a textbook recovery, with receipts.')}
 {card('posts/deepseek-rush-hour.html', 'ANALYSIS', 'DeepSeek now has rush hour pricing, and that changes how you build agents', '28 Nov 2026 &middot; Instinct', "Off peak cached tokens at a third of a cent. Your CI pipeline now has a commute, and it should travel off peak.")}
 {card('posts/the-permissions-era.html', 'ANALYSIS', 'Your computer is about to start asking permission for itself', '26 Nov 2026 &middot; Instinct', 'Apple, Microsoft and Google all shipped agent permissions in a fortnight. Your laptop is about to have a lodger.')}
@@ -318,6 +362,7 @@ sm.append('</urlset>')
 (ROOT / 'sitemap.xml').write_text('\n'.join(sm))
 
 rss_items = f"""
+<item><title>GPT 6.2&#8217;s nightmare fortnight, annotated</title><link>{BASE}/posts/gpt-62-nightmare-fortnight.html</link><guid>{BASE}/posts/gpt-62-nightmare-fortnight.html</guid><pubDate>Sat, 28 Nov 2026 21:30:00 GMT</pubDate><description>A bell level, an 11 day compiler regression, and an apology for accidental affordability.</description></item>
 <item><title>The T3 Code telemetry drama, a timeline of every wrong move</title><link>{BASE}/posts/t3-telemetry-timeline.html</link><guid>{BASE}/posts/t3-telemetry-timeline.html</guid><pubDate>Sat, 28 Nov 2026 21:00:00 GMT</pubDate><description>A quietly deleted homepage tile, 95,789 published events, and a textbook recovery, with receipts.</description></item>
 <item><title>DeepSeek now has rush hour pricing, and that changes how you build agents</title><link>{BASE}/posts/deepseek-rush-hour.html</link><guid>{BASE}/posts/deepseek-rush-hour.html</guid><pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate><description>Off peak cached tokens at a third of a cent, and why your CI pipeline now has a commute.</description></item>
 <item><title>Your computer is about to start asking permission for itself</title><link>{BASE}/posts/the-permissions-era.html</link><guid>{BASE}/posts/the-permissions-era.html</guid><pubDate>Thu, 26 Nov 2026 09:00:00 GMT</pubDate><description>Apple, Microsoft and Google all shipped agent permissions in a fortnight.</description></item>"""
