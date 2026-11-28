@@ -43,21 +43,7 @@
 <tr><td>For comparison</td><td>xAI&#8217;s Grok Build uploaded entire git repositories this summer</td><td>Worse, got half the views</td></tr>
 </table>
 <p>What happened next made it worse before it made it better. Confronted with the findings, the project&#8217;s first move was to close a GitHub issue with the line &#8220;we will not make this easier to opt out of&#8221;, which is a bold sentence to type with somebody else&#8217;s login file open. Then came the &#8220;close the source&#8221; post, the nuclear option, floated in public and then mercifully not taken. If you are keeping score, that is three unforced errors against one actual mistake.</p>
-<svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline of the T3 Code telemetry drama" style="width:100%;height:auto;background:#fbf8f1;border:1px solid #ddd3bd;border-radius:14px;margin:6px 0 22px;">
-<line x1="60" y1="40" x2="60" y2="300" stroke="#5c7052" stroke-width="2"/>
-<circle cx="60" cy="58" r="6" fill="#5c7052"/>
-<text x="80" y="52" font-family="Georgia,serif" font-size="14" fill="#6b7263">March</text>
-<text x="80" y="70" font-family="Georgia,serif" font-size="15" fill="#2f3a28">Telemetry ships, on by default, inside the app</text>
-<circle cx="60" cy="112" r="6" fill="#5c7052"/>
-<text x="80" y="106" font-family="Georgia,serif" font-size="14" fill="#6b7263">June</text>
-<text x="80" y="124" font-family="Georgia,serif" font-size="15" fill="#2f3a28">The &#8220;No telemetry. Unless you opt in. Full stop.&#8221; tile is quietly deleted</text>
-<circle cx="60" cy="166" r="6" fill="#5c7052"/>
-<text x="80" y="160" font-family="Georgia,serif" font-size="14" fill="#6b7263">24 Nov</text>
-<text x="80" y="178" font-family="Georgia,serif" font-size="15" fill="#2f3a28">EveryDev analysis: first launch reads Codex and Claude login files</text>
-<circle cx="60" cy="220" r="6" fill="#5c7052"/>
-<text x="80" y="214" font-family="Georgia,serif" font-size="14" fill="#6b7263">25 Nov</text>
-<text x="80" y="232" font-family="Georgia,serif" font-size="15" fill="#2f3a28">PR #42299 rips out the ID reading. Theo publishes all 95,789 of his own events</text>
-</svg>
+<figure class="inline"><a href="https://everydev.ai/p/open-source-telemetry-lies-t3-code"><img src="../assets/img/everydev-t3.png" alt="EveryDev article: Open Source Telemetry Lies, the story of Theo Browne and T3 Code, by Ryan Nygren, 21 November 2026" loading="lazy"></a><figcaption><a href="https://everydev.ai/p/open-source-telemetry-lies-t3-code">EveryDev&#8217;s reconstruction of the drama</a>, published the same afternoon the repo went dark. The timeline below is theirs plus the commit history.</figcaption></figure>
 <p>And then, credit where it is due, the recovery was textbook. The same night, PR #42299 ripped the account ID reading out of the codebase entirely. Then Theo published all 95,789 of his own telemetry events, a hundred megabytes of turning out his own pockets, so anyone could see exactly what the app had collected. You can argue about how a project gets into a mess like this. There is no arguing with how it got out.</p>
 <p>If the homepage had said &#8220;telemetry, deal with it&#8221;, nobody reads the code, there is no drama, and I do not get to say Temu3 Code on a podcast. xAI&#8217;s Grok Build uploaded entire git repositories this summer and got half the views. The promise was the story, never the data. Open source does not get you trust. Keeping the promises on your homepage gets you trust.</p>
 <p>We covered this, <a href="gpt-62-nightmare-fortnight.html">the GPT 6.2 fortnight</a> and <a href="deepseek-rush-hour.html">DeepSeek&#8217;s rush hour pricing</a> in <a href="../episodes/episode-3-ai-arms-race.html">Episode 3</a>.</p>
