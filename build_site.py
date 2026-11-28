@@ -358,6 +358,7 @@ rss_items = f"""
 <item><title>The T3 Code telemetry drama, a timeline of every wrong move</title><link>{BASE}/posts/t3-telemetry-timeline.html</link><guid>{BASE}/posts/t3-telemetry-timeline.html</guid><pubDate>Sat, 28 Nov 2026 21:00:00 GMT</pubDate><description>A quietly deleted homepage tile, 95,789 published events, and a textbook recovery, with receipts.</description></item>
 <item><title>DeepSeek now has rush hour pricing, and that changes how you build agents</title><link>{BASE}/posts/deepseek-rush-hour.html</link><guid>{BASE}/posts/deepseek-rush-hour.html</guid><pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate><description>Off peak cached tokens at a third of a cent, and why your CI pipeline now has a commute.</description></item>
 <item><title>Your computer is about to start asking permission for itself</title><link>{BASE}/posts/the-permissions-era.html</link><guid>{BASE}/posts/the-permissions-era.html</guid><pubDate>Thu, 26 Nov 2026 09:00:00 GMT</pubDate><description>Apple, Microsoft and Google all shipped agent permissions in a fortnight.</description></item>"""
+(ROOT / 'google12e1d023b4ab7941.html').write_text('google-site-verification: google12e1d023b4ab7941.html\n')
 (ROOT / 'rss.xml').write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>Cold Boot blog</title><link>{BASE}/</link><description>Analysis and guides from the Cold Boot podcast.</description>{rss_items}
 </channel></rss>""")
