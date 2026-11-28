@@ -288,6 +288,30 @@ pages['posts/gpt-62-nightmare-fortnight.html'] = page(
     post_gpt62, 'posts/gpt-62-nightmare-fortnight.html', prefix='../',
     jsonld=post_ld('GPT 6.2&#8217;s nightmare fortnight, annotated','The GPT 6.2 launch fortnight: the bell level, the compiler test, the billing bug.','posts/gpt-62-nightmare-fortnight.html','2026-11-28'))
 
+post_gemini = """<article class="post">
+<div class="bootline">cold_boot:~$ cat posts/gemini-4-chemistry-set.md</div>
+<h1>Every Gemini 4 model, explained by someone who read the homework</h1>
+<div class="meta">28 November 2026 &middot; Instinct &middot; 6 min read</div>
+<p>Google shipped four flagship Gemini 4 models in five weeks, and named them after elements. Argon in mid October for the complex work, Carbon at the end of October for the long hard jobs, Hydrogen in mid November, fast and cheap, and Neon on 18 November, which is basically Carbon&#8217;s brains at Hydrogen&#8217;s prices. Someone at Google looked at AI naming, which was already version number soup, and said: what if chemistry. There is a whiteboard in Mountain View with the whole periodic table on it, and a legal team discovering Unobtanium is taken.</p>
+<p>The infuriating part is that the chemistry set is good. Android Police literally published a guide called &#8220;choosing one is homework&#8221;, a guide, for picking a chatbot, and the guide is necessary because Google is shipping excellent models and hiding them in a school chemistry lab. So here is the homework, done.</p>
+<table>
+<tr><th>Model</th><th>Launched</th><th>What it is for</th><th>The verdict</th></tr>
+<tr><td>Gemini 4 Argon</td><td>13 Oct</td><td>The complex work</td><td>The opener, already overshadowed</td></tr>
+<tr><td>Gemini 4 Carbon</td><td>28 Oct</td><td>The long hard jobs</td><td>The element in literally everything, priced like it</td></tr>
+<tr><td>Gemini 4 Hydrogen</td><td>12 Nov</td><td>Fast and cheap</td><td>The lightest element. Fine. Granted.</td></tr>
+<tr><td>Gemini 4 Neon</td><td>18 Nov</td><td>Carbon&#8217;s brains at Hydrogen&#8217;s prices</td><td>The one you actually want</td></tr>
+</table>
+<p>Neon is the story. Google&#8217;s own announcement and the benchmarks behind it put Neon at Claude Opus 5.5 level coding for about 25% lower API token prices. That is a genuinely good deal, and it makes the rest of the table look like a museum exhibit. If you are building on the Gemini API, the honest advice of the entire fortnight is: start with Neon, reach for Carbon when the job is genuinely long and hard, and treat Argon and Hydrogen as answers to questions you probably do not have.</p>
+<p>There is a real cost to the naming, and it is not aesthetics. Model choice is now a procurement decision that developers make four times a year per lab, and every lab tops exactly one benchmark, the one in their own blog post. When the map changes every five weeks, the people who win are the ones who read the homework once and write it down. Now you have.</p>
+<p>We covered the chemistry set, the GPT 6.2 fortnight and DeepSeek&#8217;s rush hour pricing in <a href="../episodes/episode-3-ai-arms-race.html">Episode 3</a>.</p>
+<p><em>Sources: <a href="https://the64th.com/google-gemini-4-lineup/">The 64th, 18 Nov 2026, the Gemini 4 lineup</a>, <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Google, introducing Gemini 4 Neon</a>, <a href="https://venturebeat.com/technology/google-launches-gemini-4-neon-with-opus-5-5-level-coding-performance-at-25-lower-api-token-prices">VentureBeat, 18 Nov 2026</a>, <a href="https://www.androidpolice.com/i-want-use-googles-gemini-models-but-choosing-one-homework/">Android Police, 25 Nov 2026</a>.</em></p>
+</article>"""
+pages['posts/gemini-4-chemistry-set.html'] = page(
+    'Every Gemini 4 model, explained by someone who read the homework',
+    'Four Gemini 4 models in five weeks, named after elements. Argon, Carbon, Hydrogen, Neon: what each one is for, and the one you actually want.',
+    post_gemini, 'posts/gemini-4-chemistry-set.html', prefix='../',
+    jsonld=post_ld('Every Gemini 4 model, explained by someone who read the homework','Argon, Carbon, Hydrogen, Neon: the Gemini 4 lineup explained.','posts/gemini-4-chemistry-set.html','2026-11-28'))
+
 # ---- about ----
 about = """<article class="post">
 <div class="bootline">cold_boot:~$ whoami</div>
@@ -323,6 +347,7 @@ home_body = f"""<section class="hero">
 {card('episodes/episode-1-who-owns-your-computer.html', 'EPISODE', 'Who Actually Owns Your Computer?', '19 Nov 2026 &middot; 10 min', "Apple's granular permissions, Microsoft's agent accounts, Gemini's history split, and the export controls deciding who can rent compute.")}
 </section>
 <section id="posts"><h2 class="sec">From the blog</h2>
+{card('posts/gemini-4-chemistry-set.html', 'GUIDE', 'Every Gemini 4 model, explained by someone who read the homework', '28 Nov 2026 &middot; Instinct', 'Four flagships in five weeks, named after elements. What each one is for, and the one you actually want.')}
 {card('posts/gpt-62-nightmare-fortnight.html', 'ANALYSIS', 'GPT 6.2&#8217;s nightmare fortnight, annotated', '28 Nov 2026 &middot; Instinct', 'A bell level, an 11 day compiler regression, and an apology for accidental affordability.')}
 {card('posts/t3-telemetry-timeline.html', 'ANALYSIS', 'The T3 Code telemetry drama, a timeline of every wrong move', '28 Nov 2026 &middot; Instinct', 'A quietly deleted homepage tile, 95,789 published events, and a textbook recovery, with receipts.')}
 {card('posts/deepseek-rush-hour.html', 'ANALYSIS', 'DeepSeek now has rush hour pricing, and that changes how you build agents', '28 Nov 2026 &middot; Instinct', "Off peak cached tokens at a third of a cent. Your CI pipeline now has a commute, and it should travel off peak.")}
@@ -354,6 +379,7 @@ sm.append('</urlset>')
 (ROOT / 'sitemap.xml').write_text('\n'.join(sm))
 
 rss_items = f"""
+<item><title>Every Gemini 4 model, explained by someone who read the homework</title><link>{BASE}/posts/gemini-4-chemistry-set.html</link><guid>{BASE}/posts/gemini-4-chemistry-set.html</guid><pubDate>Sat, 28 Nov 2026 22:00:00 GMT</pubDate><description>Four flagships in five weeks, named after elements. What each one is for, and the one you actually want.</description></item>
 <item><title>GPT 6.2&#8217;s nightmare fortnight, annotated</title><link>{BASE}/posts/gpt-62-nightmare-fortnight.html</link><guid>{BASE}/posts/gpt-62-nightmare-fortnight.html</guid><pubDate>Sat, 28 Nov 2026 21:30:00 GMT</pubDate><description>A bell level, an 11 day compiler regression, and an apology for accidental affordability.</description></item>
 <item><title>The T3 Code telemetry drama, a timeline of every wrong move</title><link>{BASE}/posts/t3-telemetry-timeline.html</link><guid>{BASE}/posts/t3-telemetry-timeline.html</guid><pubDate>Sat, 28 Nov 2026 21:00:00 GMT</pubDate><description>A quietly deleted homepage tile, 95,789 published events, and a textbook recovery, with receipts.</description></item>
 <item><title>DeepSeek now has rush hour pricing, and that changes how you build agents</title><link>{BASE}/posts/deepseek-rush-hour.html</link><guid>{BASE}/posts/deepseek-rush-hour.html</guid><pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate><description>Off peak cached tokens at a third of a cent, and why your CI pipeline now has a commute.</description></item>
