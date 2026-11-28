@@ -30,8 +30,10 @@
 <div class="bootline">cold_boot:~$ cat posts/deepseek-rush-hour.md</div>
 <h1>DeepSeek now has rush hour pricing, and that changes how you build agents</h1>
 <div class="meta">28 November 2026 &middot; Instinct &middot; 4 min read</div>
+<figure class="hero"><img src="../assets/img/deepseek-hf.png" alt="DeepSeek V4.1 Flash model card on Hugging Face" loading="lazy"><figcaption>Image: Hugging Face</figcaption></figure>
 <p>Somewhere in the fine print of DeepSeek's V4.1 Flash pricing is a sentence that should make every person running a coding agent sit up. Off peak, a million cached input tokens costs $0.003. A third of a cent. Peak hours, that price doubles. An AI lab has introduced rush hour pricing for intelligence. Do not run your agent between six and ten on a weekday morning, it costs the same as the Tube.</p>
 <p>The numbers, via VentureBeat's reporting on the launch, are silly in the good way. A coding agent that re-reads the same half million token codebase a hundred times pays about fifteen cents on DeepSeek's cached rate. The same workload costs roughly twenty dollars on GPT-5.6 Sol and twenty five on Claude Opus 5. That is not a discount. That is a different business model having an argument with the incumbents in public.</p>
+<figure class="inline"><img src="../assets/img/deepseek-pricing-chart.png" alt="Bar chart: the same 500K-token prefix run 100 times costs about $0.15 on DeepSeek off-peak cached, $20 on GPT-5.6 Sol and $25 on Claude Opus 5" loading="lazy"><figcaption>The same job, three bills. Source pricing: DeepSeek API docs, OpenAI and Anthropic published rates.</figcaption></figure>
 <h2>Why it is this cheap</h2>
 <p>Three things stack. V4.1 Flash is a 552 billion parameter mixture of experts, so only a slice of the model fires per token. The weights are open under an MIT licence with a million token context, which disciplines the API price because anyone can self-host instead. And the off peak rate exists because DeepSeek would rather sell idle capacity cheaply than not sell it. The GPUs are running either way.</p>
 <h2>The catch</h2>

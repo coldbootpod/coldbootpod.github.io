@@ -44,6 +44,9 @@ article.post ul, article.post ol { margin:0 0 20px 24px; }
 article.post li { margin-bottom:10px; }
 article.post blockquote { border-left:3px solid var(--acc); padding:4px 0 4px 20px; color:var(--dim); margin:0 0 20px; font-style:italic; }
 article.post img.mark { width:84px; border-radius:12px; border:1px solid var(--line); margin-bottom:20px; }
+figure.hero, figure.inline { margin:0 0 24px; }
+figure.hero img, figure.inline img { width:100%; height:auto; border-radius:14px; border:1px solid var(--line); display:block; }
+figcaption { font-size:13px; color:var(--muted); margin-top:8px; font-style:italic; }
 audio { width:100%; margin:6px 0 26px; }
 .listen { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:30px 0; }
 .listen .lbl { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:12px; color:var(--dim); text-transform:uppercase; letter-spacing:2px; margin-bottom:12px; }
@@ -164,8 +167,10 @@ post_deepseek = """<article class="post">
 <div class="bootline">cold_boot:~$ cat posts/deepseek-rush-hour.md</div>
 <h1>DeepSeek now has rush hour pricing, and that changes how you build agents</h1>
 <div class="meta">28 November 2026 &middot; Instinct &middot; 4 min read</div>
+<figure class="hero"><img src="../assets/img/deepseek-hf.png" alt="DeepSeek V4.1 Flash model card on Hugging Face" loading="lazy"><figcaption>Image: Hugging Face</figcaption></figure>
 <p>Somewhere in the fine print of DeepSeek's V4.1 Flash pricing is a sentence that should make every person running a coding agent sit up. Off peak, a million cached input tokens costs $0.003. A third of a cent. Peak hours, that price doubles. An AI lab has introduced rush hour pricing for intelligence. Do not run your agent between six and ten on a weekday morning, it costs the same as the Tube.</p>
 <p>The numbers, via VentureBeat's reporting on the launch, are silly in the good way. A coding agent that re-reads the same half million token codebase a hundred times pays about fifteen cents on DeepSeek's cached rate. The same workload costs roughly twenty dollars on GPT-5.6 Sol and twenty five on Claude Opus 5. That is not a discount. That is a different business model having an argument with the incumbents in public.</p>
+<figure class="inline"><img src="../assets/img/deepseek-pricing-chart.png" alt="Bar chart: the same 500K-token prefix run 100 times costs about $0.15 on DeepSeek off-peak cached, $20 on GPT-5.6 Sol and $25 on Claude Opus 5" loading="lazy"><figcaption>The same job, three bills. Source pricing: DeepSeek API docs, OpenAI and Anthropic published rates.</figcaption></figure>
 <h2>Why it is this cheap</h2>
 <p>Three things stack. V4.1 Flash is a 552 billion parameter mixture of experts, so only a slice of the model fires per token. The weights are open under an MIT licence with a million token context, which disciplines the API price because anyone can self-host instead. And the off peak rate exists because DeepSeek would rather sell idle capacity cheaply than not sell it. The GPUs are running either way.</p>
 <h2>The catch</h2>
@@ -188,6 +193,7 @@ post_perms = """<article class="post">
 <div class="bootline">cold_boot:~$ cat posts/permissions-era.md</div>
 <h1>Your computer is about to start asking permission for itself</h1>
 <div class="meta">26 November 2026 &middot; Instinct &middot; 4 min read</div>
+<figure class="hero"><img src="../assets/img/windows-blog.jpg" alt="Microsoft Windows Experience blog artwork" loading="lazy"><figcaption>Image: Microsoft</figcaption></figure>
 <p>For forty years the deal was simple. You owned the machine, the machine did what you typed, and anything it did behind your back was called malware. In the space of one fortnight, Apple, Microsoft and Google each announced a version of the same idea: software on your computer that acts on your behalf, with its own set of permissions, separate from yours. Your laptop is about to have a lodger. The lodger needs its own keys.</p>
 <h2>What was actually announced</h2>
 <p>Apple's latest macOS beta adds granular permissions for agents, so an automated process can be allowed to read your documents but not your mail, or control one app but not the whole desktop. Microsoft's Ignite sessions went further: agent accounts on Windows with their own identity, their own audit trail and their own limits, plus a push toward running models locally so the agent's brain lives on your disk rather than in someone's else rack. Google, for its part, split Gemini chat history away from model training, which is less a permission and more an admission that the default was the problem.</p>
@@ -207,6 +213,7 @@ post_t3 = """<article class="post">
 <div class="bootline">cold_boot:~$ cat posts/t3-telemetry-timeline.md</div>
 <h1>The T3 Code telemetry drama, a timeline of every wrong move</h1>
 <div class="meta">28 November 2026 &middot; Instinct &middot; 7 min read</div>
+<figure class="hero"><img src="../assets/img/relais-t3.png" alt="Relais&#8217;s T3 Code drama coverage artwork" loading="lazy"><figcaption>Image: Relais</figcaption></figure>
 <p>T3 Code is a free, open source app from Theo Browne that puts Claude Code and Codex in one window. It is good. People like it. And in the space of one week it became the clearest worked example in recent memory of how not to handle telemetry, how not to handle criticism of telemetry, and then, oddly, how to recover. This is the whole saga, in order, with the receipts.</p>
 <p>The trouble started quietly, the way it always does. Back in March the app shipped telemetry, on by default, and honestly nobody minded much. Every developer tool you love phones home, and most of them are fine. The problem was not the data. It was the tile on the homepage that said &#8220;No telemetry. Unless you opt in. Full stop.&#8221; By June the tile no longer described the app, so rather than change the app, somebody quietly deleted the tile. Keep that decision in your pocket. It is the whole story.</p>
 <p>The spark was a joke. Theo quote posted Temu3 Code, a Chinese fork with an ugly interface, for a laugh. The laugh backfired. Poking a fork is an engraved invitation to every code reader on the internet to go and read yours, and they did.</p>
@@ -249,6 +256,7 @@ post_gpt62 = """<article class="post">
 <div class="bootline">cold_boot:~$ cat posts/gpt-62-nightmare-fortnight.md</div>
 <h1>GPT 6.2&#8217;s nightmare fortnight, annotated</h1>
 <div class="meta">28 November 2026 &middot; Instinct &middot; 8 min read</div>
+<figure class="hero"><img src="../assets/img/openai-gpt62.png" alt="OpenAI&#8217;s official GPT 6.2 Astra and Sol announcement artwork" loading="lazy"><figcaption>Image: OpenAI</figcaption></figure>
 <p>OpenAI shipped GPT 6.2, Astra and Sol, on 17 November. Within hours its own early testers were telling anyone who would listen that they had advised against releasing it. Ten days later the company apologised, sincerely, for a period of accidental affordability. In between, a bell level. This is the fortnight, annotated.</p>
 <h2>The bell level</h2>
 <p>Matt Shumer, weeks of early access, called the model essentially unusable. Theo Browne went further and published the complaint letter he had sent during testing, as a blog post, publicly. The letter&#8217;s best exhibit: Theo asked the model to design a level for Outer Wilds. A colleague, independently, asked it for a level for Majora&#8217;s Mask. Different games, different people. Both got a water level, centred on music and bells, with the same name. Bellwether.</p>
@@ -292,6 +300,7 @@ post_gemini = """<article class="post">
 <div class="bootline">cold_boot:~$ cat posts/gemini-4-chemistry-set.md</div>
 <h1>Every Gemini 4 model, explained by someone who read the homework</h1>
 <div class="meta">28 November 2026 &middot; Instinct &middot; 6 min read</div>
+<figure class="hero"><img src="../assets/img/gemini-neon-header.png" alt="Google&#8217;s official Gemini 4 Neon announcement artwork" loading="lazy"><figcaption>Image: Google</figcaption></figure>
 <p>Google shipped four flagship Gemini 4 models in five weeks, and named them after elements. Argon in mid October for the complex work, Carbon at the end of October for the long hard jobs, Hydrogen in mid November, fast and cheap, and Neon on 18 November, which is basically Carbon&#8217;s brains at Hydrogen&#8217;s prices. Someone at Google looked at AI naming, which was already version number soup, and said: what if chemistry. There is a whiteboard in Mountain View with the whole periodic table on it, and a legal team discovering Unobtanium is taken.</p>
 <p>The infuriating part is that the chemistry set is good. Android Police literally published a guide called &#8220;choosing one is homework&#8221;, a guide, for picking a chatbot, and the guide is necessary because Google is shipping excellent models and hiding them in a school chemistry lab. So here is the homework, done.</p>
 <table>
