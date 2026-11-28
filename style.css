@@ -41,3 +41,6 @@ footer.site { border-top:1px solid var(--line); margin-top:36px; padding:30px 22
 footer.site p { margin-bottom:10px; }
 .disclosure { font-style:italic; color:var(--acc); }
 main.wrap { max-width:860px; margin:0 auto; padding:0 22px; }
+table { width:100%; border-collapse:collapse; margin:6px 0 22px; font-size:15.5px; }
+th { text-align:left; font-variant:small-caps; letter-spacing:1px; color:var(--dim); border-bottom:2px solid var(--acc); padding:6px 10px; }
+td { border-bottom:1px solid var(--line); padding:8px 10px; vertical-align:top; }
