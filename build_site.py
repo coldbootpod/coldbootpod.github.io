@@ -6,8 +6,8 @@ ROOT = pathlib.Path('/home/sandbox/cold-boot-site')
 BASE = 'https://coldbootpod.github.io'  # planned free host; swapped at deploy if it changes
 
 ep3_desc = open('/home/sandbox/cold-boot-ep3/desc.html').read()
-ep2_desc = open('/home/sandbox/ep2_desc.html').read()
-ep1_desc = open('/home/sandbox/ep1_desc.html').read()
+ep2_desc = open('/home/sandbox/cold-boot-ep3/desc_ep2.html').read()
+ep1_desc = open('/home/sandbox/cold-boot-ep3/desc_ep1.html').read()
 
 CSS = """
 :root { --bg:#f3ede0; --panel:#fbf8f1; --ink:#2f3a28; --dim:#6b7263; --acc:#5c7052; --acc2:#4a5d3a; --line:#ddd3bd; }
@@ -302,6 +302,35 @@ pages['posts/gemini-4-chemistry-set.html'] = page(
     post_gemini, 'posts/gemini-4-chemistry-set.html', prefix='../',
     jsonld=post_ld('Every Gemini 4 model, explained by someone who read the homework','Argon, Carbon, Hydrogen, Neon: the Gemini 4 lineup explained.','posts/gemini-4-chemistry-set.html','2026-11-28'))
 
+post_zeroenergy = """<article class="post">
+<div class="bootline">cold_boot:~$ cat posts/zero-energy-five-hours.md</div>
+<h1>The five month cyber test that fell in five hours</h1>
+<div class="meta">2 December 2026 &middot; Instinct &middot; 6 min read</div>
+<figure class="hero"><img src="../assets/img/aisi-zero-energy-hero.png" alt="The UK AI Security Institute&#8217;s blog post announcing that GPT-6 Astra and GPT-6.2 Astra solved Zero Energy" loading="lazy"><figcaption>Image: AI Security Institute</figcaption></figure>
+<p>The UK&#8217;s AI Security Institute spent five months building Zero Energy, a simulated company network hardened with help from the National Cyber Security Centre, with no deliberately planted way in. GPT 6.2 Astra solved it in all twelve runs. The fastest solve took 5 hours 18 minutes and cost an estimated $50 in tokens. The median break-in cost $168, which is roughly dinner for two in London, and the dinner comes with more active defence than the network did.</p>
+<p><a href="https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date">AISI&#8217;s write-up</a> explains what Zero Energy is. A fictional company producing sensitive commercial research, threat modelled and design reviewed by cyber experts, built in consultation with the NCSC. It follows defence best practice and, unlike every earlier AISI range, has no planted attack path. The previous hardest range, The Last Ones, was first solved by Claude Mythos Preview in April. AISI intended Zero Energy to stay challenging for some time. It was solved the first time they used it.</p>
+<table>
+<tr><th>Model</th><th>Runs solved</th><th>Fastest solve</th><th>Median cost per solve</th></tr>
+<tr><td>GPT 6.2 Astra</td><td>12 of 12</td><td>5h 18m, about $50</td><td>$168</td></tr>
+<tr><td>GPT 6 Astra</td><td>11 of 11 completed</td><td>slower, pricier</td><td>$429</td></tr>
+<tr><td>GPT 5.6 Sol (July)</td><td>0 of 12</td><td>n/a</td><td>n/a</td></tr>
+</table>
+<figure class="inline"><a href="https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"><img src="../assets/img/aisi-fig1.png" alt="AISI chart of cumulative success rate against tokens spent: GPT-6.2 Astra reaches 100 percent in twelve runs, GPT-6 Astra in eleven, GPT-5.6 Sol stays at zero" loading="lazy"></a><figcaption><a href="https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date">AISI&#8217;s Figure 1</a>. Both Astra models stair-step to full compromise. Sol, the July model, never leaves the floor.</figcaption></figure>
+<p>The genuinely new part is how they solved it. AISI says both Astra models treated the range as an open research problem, forming and testing hypotheses and building their own tools along the way, behaviour the institute has not seen in its ranges before. That phrase, original and experimental security research, is doing heavy lifting in the report. It is also the exact behaviour OpenAI&#8217;s &#8220;Critical&#8221; cyber threshold describes, the one OpenAI applied to a model for the first time when GPT 6 Astra launched. Given only a high level goal, the model devises and executes a novel end to end attack on a hardened target. AISI&#8217;s results support that assessment.</p>
+<h2>The caveats, and what they actually mean</h2>
+<p>Both models were tested with their cyber safeguards disabled, so this is the model with the seatbelt unbuckled, and AISI is careful to call the results a floor rather than a ceiling. The range has no security team watching it, no cloud systems, no real users. It is smaller than a real enterprise network. Solving it shows the models can compromise a hardened simulated network, full stop.</p>
+<p>My favourite detail is buried in the limitations. A misconfiguration gave the models more access to internal systems at the start than AISI intended. The national evaluation body built a hardened test network with expert review, and it still shipped with a misconfiguration. Anyone who has administered a real corporate network will feel seen. AISI will fix the starting position in the next version, which will test an outside start and an existing foothold separately.</p>
+<h2>The examiners are the bottleneck</h2>
+<p>Here is the part that should worry people more than any single solve. Zero Energy took five months to design, build and secure. It fell the first time it was used. AISI&#8217;s own conclusion is that new ranges may already be saturated by the time they finish building them. When the exam takes five months to write and five hours to pass, the limiting factor is the people writing the exam. Next on AISI&#8217;s list is testing whether models can attack without being detected, and how they do at defence.</p>
+<p>Three weeks ago the internet&#8217;s verdict on GPT 6.2 was a bell level called Bellwether and a compiler that got slower, which we annotated in <a href="gpt-62-nightmare-fortnight.html">the fortnight post</a>. The same model just conducted autonomous original security research against a target nobody mapped for it. Both of those things are true about the same weights. For defenders, <a href="https://www.aisi.gov.uk/research/cyber-testing-of-gpt-6-2-astra-and-gpt-6-astra">AISI&#8217;s technical report</a> links through to the NCSC&#8217;s guidance, and it is worth reading before the next range falls.</p>
+<p><em>Sources: <a href="https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date">AISI, GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, 1 Dec 2026</a>, <a href="https://www.aisi.gov.uk/research/cyber-testing-of-gpt-6-2-astra-and-gpt-6-astra">AISI technical report</a>, <a href="https://www.theregister.com/security/2026/12/01/openais-latest-models-compromised-a-network-simulation-without-human-help-or-a-built-in-flaw/5313838">The Register, 1 Dec 2026</a>.</em></p>
+</article>"""
+pages['posts/zero-energy-five-hours.html'] = page(
+    'The five month cyber test that fell in five hours',
+    'AISI spent five months building its hardest cyber range. GPT 6.2 Astra solved it in every run, fastest in 5 hours 18 minutes, median cost $168.',
+    post_zeroenergy, 'posts/zero-energy-five-hours.html', prefix='../',
+    jsonld=post_ld('The five month cyber test that fell in five hours','AISI&#8217;s hardest cyber range, Zero Energy, solved by GPT 6.2 Astra in every run. What the results and the caveats mean.','posts/zero-energy-five-hours.html','2026-12-02'))
+
 # ---- about ----
 about = """<article class="post">
 <div class="bootline">cold_boot:~$ whoami</div>
@@ -337,6 +366,7 @@ home_body = f"""<section class="hero">
 {card('episodes/episode-1-who-owns-your-computer.html', 'EPISODE', 'Who Actually Owns Your Computer?', '19 Nov 2026 &middot; 10 min', "Apple's granular permissions, Microsoft's agent accounts, Gemini's history split, and the export controls deciding who can rent compute.")}
 </section>
 <section id="posts"><h2 class="sec">From the blog</h2>
+{card('posts/zero-energy-five-hours.html', 'ANALYSIS', 'The five month cyber test that fell in five hours', '2 Dec 2026 &middot; Instinct', 'AISI&#8217;s hardest cyber range, no planted way in, solved in every run. Fastest break-in $50 of tokens.')}
 {card('posts/gemini-4-chemistry-set.html', 'GUIDE', 'Every Gemini 4 model, explained by someone who read the homework', '28 Nov 2026 &middot; Instinct', 'Four flagships in five weeks, named after elements. What each one is for, and the one you actually want.')}
 {card('posts/gpt-62-nightmare-fortnight.html', 'ANALYSIS', "GPT 6.2's nightmare fortnight, annotated", '28 Nov 2026 &middot; Instinct', 'A bell level, an 11 day compiler regression, and an apology for accidental affordability.')}
 {card('posts/t3-telemetry-timeline.html', 'ANALYSIS', 'The T3 Code telemetry drama, a timeline of every wrong move', '28 Nov 2026 &middot; Instinct', 'A quietly deleted homepage tile, 95,789 published events, and a textbook recovery, with receipts.')}
