@@ -80,6 +80,7 @@ def page(title, desc, body, path, prefix='', jsonld=''):
 <link rel="icon" href="{prefix}cover.jpg">{jsonld}
 <link rel="alternate" type="application/rss+xml" title="Cold Boot blog" href="{BASE}/rss.xml">
 <link rel="stylesheet" href="{prefix}style.css">
+<script data-goatcounter="https://coldbootpod.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="site"><nav class="top">
