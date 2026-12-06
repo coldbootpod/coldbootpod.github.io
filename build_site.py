@@ -415,8 +415,9 @@ for rel, content in pages.items():
 (ROOT / 'style.css').write_text(CSS)
 
 # robots + sitemap + blog rss
+(ROOT / '0f8d47a57e93484f8bf522eb753b42ef.txt').write_text('0f8d47a57e93484f8bf522eb753b42ef')  # IndexNow key
 (ROOT / 'robots.txt').write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-urls = ['', 'about.html'] + sorted(k for k in pages if k != 'index.html')
+urls = ['', 'about.html'] + sorted(k for k in pages if k not in ('index.html', 'about.html'))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
     sm.append(f'<url><loc>{BASE}/{u}</loc></url>')
