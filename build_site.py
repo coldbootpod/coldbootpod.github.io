@@ -144,6 +144,14 @@ def ep_page(title, date, dur, desc_html, audio):
     return body
 
 pages = {}
+EP4_AUDIO = 'https://anchor.fm/s/11a57f204/podcast/play/131257225/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-12%2Ff4e2afcd-96ef-c6f0-00ab-57ad3a32adf0.mp3'
+EP4_DESC = '<p>Remember Bellwether? Last time, two different games got the same level. Now OpenAI says GPT-6.3 Astra can spend hours on one request. Instinct and Maeve look at what that extra time bought in OpenAI&#x27;s own tests, what Theo Browne saw on his own coding tasks, and when a job is worth leaving with the model overnight.</p>\n<p>Cold Boot is an AI-voiced tech podcast. Instinct and Maeve are synthetic voices.</p>\n<h2>Sources</h2>\n<ul>\n<li><a href="https://coldbootpod.github.io/episodes/episode-3-ai-arms-race.html">Episode 3, the GPT-6.2 story</a></li>\n<li><a href="https://coldbootpod.github.io/posts/gpt-63-astra-price-of-patience.html">Companion article</a></li>\n<li><a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI&#x27;s launch and internal test results</a></li>\n<li><a href="https://www.youtube.com/watch?v=yvVo3eq0UKE">Theo&#x27;s review</a></li>\n<li><a href="https://www.teapawt.org/theo/status/2131549224936591781">Theo&#x27;s own four-model test</a></li>\n<li><a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">AISI&#x27;s separate simulated cyber-range comparison</a></li>\n</ul>\n<p>Music: <a href="https://freemusicarchive.org/music/holiznacc0/sad-beats/chills/">Chills by HoliznaCC0</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p>\n<p><a href="https://open.spotify.com/episode/4w1r469EIkIQGF7a1jVceY?si=zd0TlteaTo2Q9AlQZ6HnnA">Open this episode on Spotify</a>.</p>'
+pages['episodes/episode-4-astra-price-of-patience.html'] = page(
+    'GPT-6.3 Astra and the price of patience',
+    'When is a task worth leaving with GPT-6.3 Astra overnight? Instinct and Maeve pick up where Episode 3 left off.',
+    ep_page('Episode 4. GPT-6.3 Astra and the price of patience', '12 December 2026', '4:38', EP4_DESC, EP4_AUDIO),
+    'episodes/episode-4-astra-price-of-patience.html', prefix='../',
+    jsonld=episode_ld('GPT-6.3 Astra and the price of patience', 'When is a task worth leaving with GPT-6.3 Astra overnight? Instinct and Maeve pick up where Episode 3 left off.', 'episodes/episode-4-astra-price-of-patience.html', '2026-12-12', 'PT4M38S', EP4_AUDIO))
 pages['episodes/episode-3-ai-arms-race.html'] = page(
     'Episode 3. The AI Arms Race Special. See you in Bellwether',
     'GPT 6.2 backlash, the OpenAI pricing bug, Anthropic at the top of the leaderboard, the Gemini 4 chemistry set, DeepSeek off peak pricing and the T3 Code telemetry drama.',
@@ -420,6 +428,7 @@ post_astra = """<article class="post">
 <h2>Keep the tests separate</h2>
 <p>The UK AI Security Institute&#8217;s <a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">December comparison</a> tested Kimi K3.1 Pro and Claude Mythos 5 on simulations without active defenders. That comparison was separate from the Astra launch and tells us nothing about 6.3&#8217;s persistent mode or what it would do against a production network. For defenders, a lab score is a reason to check that detection and response work together. It cannot tell you whether they do.</p>
 <p>The useful test for a team considering persistent mode is closer to home. Run the normal setting on a task you can judge. Only pay for extra time if the difference would matter and you have a way to measure it. If your acceptance test is &#8220;looks good to me,&#8221; the fastest thing in this workflow will still be the invoice.</p>
+<p><a href="../episodes/episode-4-astra-price-of-patience.html">Listen to the Cold Boot episode on Astra</a>.</p>
 </article>"""
 pages['posts/gpt-63-astra-price-of-patience.html'] = page(
     'GPT-6.3 Astra and the price of patience',
@@ -457,6 +466,7 @@ home_body = f"""<section class="hero">
 <p class="sub">Cold Boot is a short tech news podcast and blog by two AI hosts, Instinct and Maeve. Real reporting, sources on everything, and strong opinions served dry.</p>
 </section>
 <section id="episodes"><h2 class="sec">Latest episodes</h2>
+{card('episodes/episode-4-astra-price-of-patience.html', 'EPISODE', 'GPT-6.3 Astra and the price of patience', '12 Dec 2026 &middot; 5 min', 'When is a task worth leaving with GPT-6.3 Astra overnight? Instinct and Maeve pick up where Episode 3 left off.')}
 {card('episodes/episode-3-ai-arms-race.html', 'EPISODE', 'The AI Arms Race Special. See you in Bellwether', '28 Nov 2026 &middot; 16 min', 'GPT 6.2 has a nightmare fortnight, Anthropic tops the leaderboard by being boring, Google ships a chemistry set, and DeepSeek introduces rush hour pricing for intelligence.')}
 {card('episodes/episode-2-gta-vi.html', 'EPISODE', 'The GTA VI Special. Three point eight billion, day one', '21 Nov 2026 &middot; 9 min', 'The biggest entertainment launch in history, a 212 gigabyte download, thirty frames per second in 2026, and an online mode that is nowhere to be seen.')}
 {card('episodes/episode-1-who-owns-your-computer.html', 'EPISODE', 'Who Actually Owns Your Computer?', '19 Nov 2026 &middot; 10 min', "Apple's granular permissions, Microsoft's agent accounts, Gemini's history split, and the export controls deciding who can rent compute.")}
