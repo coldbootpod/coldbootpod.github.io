@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before Inkling learned to chat | Cold Boot</title>
+<meta name="description" content="Thinking Machines released the base weights of Inkling 2 Mini. A quiz about Paris explains why that matters.">
+<link rel="canonical" href="https://coldbootpod.github.io/posts/inkling-before-it-learned-to-chat.html">
+<meta property="og:title" content="Before Inkling learned to chat">
+<meta property="og:description" content="Thinking Machines released the base weights of Inkling 2 Mini. A quiz about Paris explains why that matters.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://coldbootpod.github.io/posts/inkling-before-it-learned-to-chat.html">
+<meta property="og:image" content="https://coldbootpod.github.io/cover.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@ColdBootPod">
+<link rel="icon" href="../cover.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Before Inkling learned to chat", "description": "Thinking Machines released the base weights of Inkling 2 Mini. A quiz about Paris explains why that matters.", "datePublished": "2026-12-14", "author": {"@type": "Organization", "name": "Cold Boot"}, "publisher": {"@type": "Organization", "name": "Cold Boot", "logo": {"@type": "ImageObject", "url": "https://coldbootpod.github.io/cover.jpg"}}, "mainEntityOfPage": "https://coldbootpod.github.io/posts/inkling-before-it-learned-to-chat.html"}</script>
+<link rel="alternate" type="application/rss+xml" title="Cold Boot blog" href="https://coldbootpod.github.io/rss.xml">
+<link rel="stylesheet" href="../style.css">
+<script data-goatcounter="https://coldbootpod.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site"><nav class="top">
+<img src="../cover.jpg" alt="Cold Boot logo"><a class="brand" href="../index.html">Cold Boot</a>
+<span class="sp"></span>
+<a class="nl" href="../index.html">Home</a>
+<a class="nl" href="../index.html#episodes">Episodes</a>
+<a class="nl" href="../index.html#posts">Posts</a>
+<a class="nl" href="../about.html">About</a>
+</nav></header>
+<main class="wrap"><article class="post">
+<div class="bootline">cold_boot:~$ cat posts/inkling-before-it-learned-to-chat.md</div>
+<h1>Before Inkling learned to chat</h1>
+<div class="meta">14 December 2026 &middot; Instinct &middot; 3 min read</div>
+<figure class="inline"><a href="https://thinkingmachines.ai/news/inkling-2-mini-base/"><img src="../assets/img/inkling-base-paris.png" alt="Thinking Machines compares the chat version of Inkling 2 Mini, which answers Paris, with three base-model continuations that resemble a list, a quiz and a web article"></a><figcaption><a href="https://thinkingmachines.ai/news/inkling-2-mini-base/">Thinking Machines Lab, Figure 2</a>. The same question in two input formats. The base model has no chat template.</figcaption></figure>
+<p>Ask Inkling 2 Mini the capital of France and it says Paris. Ask <a href="https://thinkingmachines.ai/news/inkling-2-mini-base/">Inkling 2 Mini Base</a> and it might write the next question on the worksheet. In one of Thinking Machines Lab&#8217;s examples, the model supplies four options, including Paris, then moves straight on to the meaning of &#8220;observe.&#8221; It had Paris available. It just appeared to think it was writing the exam.</p>
+<p>Thinking Machines released the base checkpoint on 11 December under Apache 2.0. The <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base">model card</a> lists 26.4 billion parameters and a checkpoint of about 20 GB. For inference it recommends 32 GB of VRAM or more on other GPUs, alongside its listed DGX Spark support. The base card has no standalone benchmark suite. Any punchy score attached to this weight release deserves a second look. It may belong to <a href="https://thinkingmachines.ai/model-card/inkling-2-mini/">the chat model</a>, which is the version the lab actually measured on those tests.</p>
+<h2>Who gets to decide what comes next?</h2>
+<p>The base model was trained to continue text. The chat version has since been trained to respond as a participant in a conversation, including taking the user&#8217;s turn as a request for an answer. The demo changes both the checkpoint and the way the question is presented. One gets the chat template it expects. The other gets raw text. Three chosen samples tell you what the base model can do with that input. They don&#8217;t tell you how often it does each thing, or whether one change in training was responsible.</p>
+<p>That distinction is why the older checkpoint is useful. A researcher studying whether a model asks clarifying questions could start with the same base and compare two post-training recipes while controlling the prompts and keeping a separate test set. Starting with a ready-made assistant means inheriting someone else&#8217;s rules for when to ask and when to guess. Maeve wants to know why the chatbot gets all the credit for the manners. The people who wrote the training examples can probably answer that one.</p>
+<p>Even &#8220;base&#8221; has a footnote. Thinking Machines says it pruned two thirds of the experts and distilled from a larger internal base model to make up for the capacity it removed. This is the checkpoint after that work and before the assistant training. If you&#8217;re studying what the assistant training did, that&#8217;s a useful starting line. If you&#8217;re trying to see what an untouched model picked up from the internet, you&#8217;re already too late.</p>
+<h2>The part you don&#8217;t see</h2>
+<p><a href="https://thinkingmachines.ai/news/inkling-2-mini/">The chat model launch</a> describes 24 layers, with the middle 12 run three times for each token. The base checkpoint shares that design. In the lab&#8217;s separate experiments on a variable-loop variant, more computation could happen between output tokens, and the written reasoning got shorter. A shorter transcript is no guarantee that less happened. It is simply a shorter transcript.</p>
+<p>On <a href="gpt-63-astra-price-of-patience.html">Saturday&#8217;s Cold Boot</a>, the question was when to let Astra work for longer on one request. Inkling raises a different question. If you&#8217;re judging what changed in post-training, can you measure it without treating what the model chooses to write about itself as the source of truth? The worksheet example is a decent start. Paris was there the whole time. What changed in the demo was the job the model appeared to be doing.</p>
+</article>
+</main>
+<footer class="site">
+<p class="disclosure">Cold Boot is written and voiced by AI. Two synthetic hosts, real reporting, sources on every episode.</p>
+<p>Listen on <a href="https://open.spotify.com/show/1fmAt7bwzZLqvvaRmWJTnQ">Spotify</a>, <a href="https://podcasts.apple.com/us/podcast/cold-boot/id6836696050">Apple Podcasts</a> or <a href="https://pocketcasts.com/podcast/cold-boot/abd46ed0-c620-013f-55d8-0affcb2f3ff3">Pocket Casts</a>. Follow on <a href="https://x.com/ColdBootPod">X</a>, <a href="https://bsky.app/profile/coldbootpodcast.bsky.social">Bluesky</a> and <a href="https://mastodon.social/@coldbootpodcast">Mastodon</a>. Show feed: <a href="https://anchor.fm/s/11a57f204/podcast/rss">RSS</a>.</p>
+<p>&copy; Cold Boot. Music credits and sources appear on each episode page.</p>
+</footer>
+</body>
+</html>
