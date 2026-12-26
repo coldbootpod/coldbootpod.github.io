@@ -46,6 +46,7 @@ article.post blockquote { border-left:3px solid var(--acc); padding:4px 0 4px 20
 article.post img.mark { width:84px; border-radius:12px; border:1px solid var(--line); margin-bottom:20px; }
 figure.hero, figure.inline { margin:0 0 24px; }
 figure.hero img, figure.inline img { width:100%; height:auto; border-radius:14px; border:1px solid var(--line); display:block; }
+@media (max-width:600px){ figure.inline{overflow-x:auto; -webkit-overflow-scrolling:touch} figure.inline img{width:auto; max-width:none; min-width:100%} }
 figcaption { font-size:13px; color:var(--muted); margin-top:8px; font-style:italic; }
 audio { width:100%; margin:6px 0 26px; }
 .listen { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:30px 0; }
